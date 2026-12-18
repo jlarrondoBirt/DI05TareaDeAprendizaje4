@@ -1,0 +1,91 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>TA05 · Promesas y timers</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <main class="page-shell">
+    <section class="intro">
+      <p class="eyebrow">Pruebas unitarias con Vitest</p>
+      <h1>Observa cómo colaboran los objetos.</h1>
+      <p class="lead">
+        Esta demo calcula una edad de forma asíncrona y muestra cómo controlar
+        un mensaje temporal con timers falsos.
+      </p>
+    </section>
+
+    <section class="demo-grid" aria-label="Ejemplo interactivo">
+      <ion-card class="work-card">
+        <ion-card-header>
+          <p class="card-kicker">01 · Ejecuta el comportamiento</p>
+          <ion-card-title>Comprobar mayoría de edad</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-item lines="none">
+            <ion-label position="stacked">Año de nacimiento</ion-label>
+            <ion-input
+              type="number"
+              min="1900"
+              max="2100"
+              [(ngModel)]="anyoNacimiento"
+            ></ion-input>
+          </ion-item>
+          <ion-button expand="block" (click)="comprobarEdadAsync()" [disabled]="cargando">
+            Ejecutar comprobación
+          </ion-button>
+          @if (cargando) {
+            <p class="loading" aria-live="polite">Calculando edad...</p>
+          }
+          @if (resultado) {
+            <p class="result" aria-live="polite">{{ resultado }}</p>
+            <p class="timer" aria-live="polite">
+              Este aviso desaparecerá en {{ segundosRestantes }} segundos.
+            </p>
+          }
+          @if (error) {
+            <p class="error" aria-live="assertive">{{ error }}</p>
+          }
+        </ion-card-content>
+      </ion-card>
+
+      <div class="concept-stack">
+        <article class="concept spy-concept">
+          <span class="concept-number">SPY</span>
+          <div>
+            <h2>Espía una llamada real</h2>
+            <p>
+              Espera el resultado de <code>cargarEdad()</code> antes de
+              comprobar la respuesta.
+            </p>
+            <ion-note>await servicio.cargarEdad()</ion-note>
+          </div>
+        </article>
+        <article class="concept mock-concept">
+          <span class="concept-number">MOCK</span>
+          <div>
+            <h2>Reemplaza una dependencia</h2>
+            <p>
+              Entrega un <code>EdadService</code> falso para resolver o
+              rechazar la promesa sin peticiones reales.
+            </p>
+            <ion-note>mockResolvedValue / mockRejectedValue</ion-note>
+          </div>
+        </article>
+        <article class="concept timer-concept">
+          <span class="concept-number">TIMER</span>
+          <div>
+            <h2>Controla el paso del tiempo</h2>
+            <p>
+              El resultado desaparece después de 4000 ms y el test avanza el
+              reloj sin esperar tiempo real.
+            </p>
+            <ion-note>vi.advanceTimersByTime(4000)</ion-note>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <p class="footer-note">Abre <code>home.page.spec.ts</code> y ejecuta <code>npm test</code>.</p>
+  </main>
+</ion-content>
